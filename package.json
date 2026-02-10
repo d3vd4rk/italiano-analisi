@@ -1,0 +1,17 @@
+{
+  "name": "analizzatore-1ai",
+  "version": "1.0.0",
+  "description": "Analizzatore del periodo in italiano da terminale",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "italiano",
+    "analisi",
+    "periodo",
+    "nodejs"
+  ],
+  "author": "danuz(fs)",
+  "license": "MIT"
+}
