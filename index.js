@@ -5,7 +5,7 @@ process.stdout.write('\x1b]0;Analizzatore 1AI\x07');
 const asciiTitle = `
      /\               (_)              | |                 /_ ( )   /\   |_   _|
     /  \   _ __   __ _| |_ __________ _| |_ ___  _ __ ___   | |/   /  \    | |  
-   / /\ \ | '_ \ / _` | | |_  /_  / _` | __/ _ \| '__/ _ \  | |   / /\ \   | |  
+   / /\ \ | '_ \ / _\` | | |_  /_  / _\` | __/ _ \| '__/ _ \  | |   / /\ \   | |  
   / ____ \| | | | (_| | | |/ / / / (_| | || (_) | | |  __/  | |  / ____ \ _| |_ 
  /_/    \_\_| |_|\__,_|_|_/___/___\__,_|\__\___/|_|  \___|  |_| /_/    \_\_____|
                                                                                 
@@ -39,6 +39,35 @@ const congiunzioniCoordinate = [
   'perciò',
   'tuttavia'
 ];
+
+const tipiSubordinate = {
+  che: 'Subordinata completiva (tipo generico)',
+  perché: 'Subordinata causale',
+  poiché: 'Subordinata causale',
+  siccome: 'Subordinata causale',
+  quando: 'Subordinata temporale',
+  mentre: 'Subordinata temporale',
+  se: 'Subordinata condizionale',
+  affinché: 'Subordinata finale',
+  benché: 'Subordinata concessiva',
+  nonostante: 'Subordinata concessiva',
+  'dato che': 'Subordinata causale',
+  'visto che': 'Subordinata causale',
+  'dopo che': 'Subordinata temporale',
+  'prima che': 'Subordinata temporale',
+  finché: 'Subordinata temporale'
+};
+
+const tipiCoordinate = {
+  e: 'Coordinata copulativa',
+  ma: 'Coordinata avversativa',
+  oppure: 'Coordinata disgiuntiva',
+  o: 'Coordinata disgiuntiva',
+  quindi: 'Coordinata conclusiva',
+  infatti: 'Coordinata esplicativa',
+  perciò: 'Coordinata conclusiva',
+  tuttavia: 'Coordinata avversativa'
+};
 
 function pulisciTesto(testo) {
   return testo
@@ -91,12 +120,22 @@ function classificaProposizione(proposizione) {
 
   const subordinata = congiunzioniSubordinate.find((c) => testo.startsWith(c + ' '));
   if (subordinata) {
-    return `Subordinata introdotta da "${subordinata}"`;
+    return `${tipiSubordinate[subordinata]} (introdotta da "${subordinata}")`;
   }
 
   const coordinata = congiunzioniCoordinate.find((c) => testo.startsWith(c + ' '));
   if (coordinata) {
-    return `Coordinata introdotta da "${coordinata}"`;
+    return `${tipiCoordinate[coordinata]} (introdotta da "${coordinata}")`;
+  }
+
+  const subordinataInterna = congiunzioniSubordinate.find((c) => testo.includes(` ${c} `));
+  if (subordinataInterna) {
+    return `Principale con ${tipiSubordinate[subordinataInterna].toLowerCase()} (introdotta da "${subordinataInterna}")`;
+  }
+
+  const coordinataInterna = congiunzioniCoordinate.find((c) => testo.includes(` ${c} `));
+  if (coordinataInterna) {
+    return `Principale con ${tipiCoordinate[coordinataInterna].toLowerCase()} (introdotta da "${coordinataInterna}")`;
   }
 
   return 'Principale (o reggente)';
