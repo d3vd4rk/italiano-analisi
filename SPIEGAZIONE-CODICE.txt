@@ -1,0 +1,181 @@
+Spiegazione linea per linea di index.js
+
+Linea 1: Importa il modulo readline di Node.js per leggere input da tastiera nel terminale.
+Linea 2: Riga vuota per separare logicamente i blocchi.
+Linea 3: Imposta il titolo della finestra terminale su "Analizzatore 1AI" usando una sequenza ANSI.
+Linea 4: Riga vuota per leggibilità.
+Linea 5: Inizia una stringa multilinea che contiene il titolo ASCII art.
+Linea 6: Prima riga dell'ASCII art.
+Linea 7: Seconda riga dell'ASCII art.
+Linea 8: Terza riga dell'ASCII art (con backslash escapati).
+Linea 9: Quarta riga dell'ASCII art.
+Linea 10: Quinta riga dell'ASCII art e chiusura del template literal.
+Linea 11: Riga vuota di separazione.
+Linea 12: Inizio array con congiunzioni tipiche che introducono subordinate.
+Linea 13: Congiunzione subordinante "che".
+Linea 14: Congiunzione subordinante "perché".
+Linea 15: Congiunzione subordinante "poiché".
+Linea 16: Congiunzione subordinante "siccome".
+Linea 17: Congiunzione subordinante "quando".
+Linea 18: Congiunzione subordinante "mentre".
+Linea 19: Congiunzione subordinante "se".
+Linea 20: Congiunzione subordinante "affinché".
+Linea 21: Congiunzione subordinante "benché".
+Linea 22: Congiunzione subordinante "nonostante".
+Linea 23: Locuzione subordinante "dato che".
+Linea 24: Locuzione subordinante "visto che".
+Linea 25: Locuzione subordinante "dopo che".
+Linea 26: Locuzione subordinante "prima che".
+Linea 27: Congiunzione subordinante "finché".
+Linea 28: Fine array subordinate.
+Linea 29: Riga vuota.
+Linea 30: Inizio array con congiunzioni tipiche della coordinazione.
+Linea 31: Congiunzione coordinante "e".
+Linea 32: Congiunzione coordinante "ma".
+Linea 33: Congiunzione coordinante "oppure".
+Linea 34: Congiunzione coordinante "o".
+Linea 35: Congiunzione coordinante "quindi".
+Linea 36: Congiunzione coordinante "infatti".
+Linea 37: Congiunzione coordinante "perciò".
+Linea 38: Congiunzione coordinante "tuttavia".
+Linea 39: Fine array coordinate.
+Linea 40: Riga vuota.
+Linea 41: Inizio funzione che normalizza il testo inserito.
+Linea 42: Restituisce il testo trasformato attraverso una chain di metodi.
+Linea 43: Rimuove spazi iniziali/finali.
+Linea 44: Sostituisce sequenze di spazi con un solo spazio.
+Linea 45: Uniforma virgolette tipografiche doppie a virgolette standard.
+Linea 46: Uniforma apostrofi tipografici ad apostrofo standard.
+Linea 47: Fine funzione pulisciTesto.
+Linea 48: Riga vuota.
+Linea 49: Inizio funzione che divide il periodo in proposizioni.
+Linea 50: Crea lista con tutti i connettivi (subordinate + coordinate).
+Linea 51: Ordina per lunghezza decrescente per intercettare prima le locuzioni lunghe.
+Linea 52: Esegue escape regex dei caratteri speciali in ogni connettivo.
+Linea 53: Riga vuota.
+Linea 54: Crea regex che spezza su punteggiatura o connettivi.
+Linea 55: Divide in token, elimina vuoti e ripulisce spazi.
+Linea 56: Riga vuota.
+Linea 57: Prepara array finale delle proposizioni.
+Linea 58: Variabile d'appoggio per costruire la proposizione corrente.
+Linea 59: Riga vuota.
+Linea 60: Ciclo su tutti i token trovati.
+Linea 61: Se il token è sola punteggiatura...
+Linea 62: ...e c'è testo accumulato...
+Linea 63: ...salva la proposizione corrente ripulita.
+Linea 64: Azzera accumulatore.
+Linea 65: Chiude if interno.
+Linea 66: Salta al token successivo.
+Linea 67: Chiude blocco punteggiatura.
+Linea 68: Riga vuota.
+Linea 69: Se il token è una congiunzione subordinante o coordinante...
+Linea 70: ...se c'era già testo, lo salva come proposizione precedente.
+Linea 71: Chiude if interno.
+Linea 72: Inizia nuova proposizione a partire dalla congiunzione.
+Linea 73: Passa al prossimo token.
+Linea 74: Fine blocco congiunzioni.
+Linea 75: Riga vuota.
+Linea 76: Altrimenti concatena il token alla proposizione corrente.
+Linea 77: Fine ciclo for.
+Linea 78: Riga vuota.
+Linea 79: Se dopo il ciclo rimane testo non salvato...
+Linea 80: ...lo aggiunge alle proposizioni.
+Linea 81: Fine if.
+Linea 82: Riga vuota.
+Linea 83: Restituisce l'array delle proposizioni.
+Linea 84: Fine funzione dividiProposizioni.
+Linea 85: Riga vuota.
+Linea 86: Inizio funzione che classifica il tipo di proposizione.
+Linea 87: Copia la proposizione in minuscolo per confronti robusti.
+Linea 88: Riga vuota.
+Linea 89: Cerca se inizia con una congiunzione subordinante.
+Linea 90: Se trovata...
+Linea 91: ...restituisce etichetta con tipo subordinata e congiunzione.
+Linea 92: Fine if subordinata.
+Linea 93: Riga vuota.
+Linea 94: Cerca se inizia con una congiunzione coordinante.
+Linea 95: Se trovata...
+Linea 96: ...restituisce etichetta con tipo coordinata e congiunzione.
+Linea 97: Fine if coordinata.
+Linea 98: Riga vuota.
+Linea 99: Se non rientra nei casi precedenti, è principale/reggente.
+Linea 100: Fine funzione classificaProposizione.
+Linea 101: Riga vuota.
+Linea 102: Inizio funzione principale di analisi del periodo.
+Linea 103: Pulisce la frase in input.
+Linea 104: Riga vuota.
+Linea 105: Se la frase pulita è vuota...
+Linea 106: ...restituisce oggetto con messaggio di errore.
+Linea 107: Chiude oggetto errore.
+Linea 108: Fine if input vuoto.
+Linea 109: Riga vuota.
+Linea 110: Divide la frase in proposizioni.
+Linea 111: Riga vuota.
+Linea 112: Se non trova proposizioni...
+Linea 113: ...restituisce oggetto errore specifico.
+Linea 114: Chiude oggetto errore.
+Linea 115: Fine if proposizioni assenti.
+Linea 116: Riga vuota.
+Linea 117: Mappa ogni proposizione in oggetto strutturato.
+Linea 118: Campo numero progressivo.
+Linea 119: Campo testo della proposizione.
+Linea 120: Campo tipo ottenuto dalla funzione di classificazione.
+Linea 121: Fine oggetto per ogni proposizione.
+Linea 122: Fine map.
+Linea 123: Riga vuota.
+Linea 124: Restituisce oggetto risultato finale dell'analisi.
+Linea 125: Campo con frase originale pulita.
+Linea 126: Campo con totale proposizioni.
+Linea 127: Campo con elenco dettagliato proposizioni.
+Linea 128: Chiusura oggetto finale.
+Linea 129: Fine funzione analizzaPeriodo.
+Linea 130: Riga vuota.
+Linea 131: Inizio funzione che stampa il risultato in console.
+Linea 132: Se esiste un errore...
+Linea 133: ...stampa avviso con emoji.
+Linea 134: Esce dalla funzione per non stampare altro.
+Linea 135: Fine if errore.
+Linea 136: Riga vuota.
+Linea 137: Stampa intestazione sezione risultati.
+Linea 138: Stampa la frase analizzata.
+Linea 139: Stampa numero proposizioni trovate.
+Linea 140: Riga vuota.
+Linea 141: Cicla su ogni proposizione per stamparla.
+Linea 142: Mostra numero e testo proposizione.
+Linea 143: Mostra il tipo grammaticale stimato.
+Linea 144: Fine forEach.
+Linea 145: Fine funzione stampaRisultato.
+Linea 146: Riga vuota.
+Linea 147: Inizio funzione che avvia l'interfaccia CLI.
+Linea 148: Pulisce lo schermo terminale.
+Linea 149: Stampa il titolo ASCII art.
+Linea 150: Stampa sottotitolo del programma.
+Linea 151: Stampa istruzioni d'uso.
+Linea 152: Stampa comando di uscita.
+Linea 153: Riga vuota.
+Linea 154: Crea interfaccia readline per input/output terminale.
+Linea 155: Collega input allo standard input.
+Linea 156: Collega output allo standard output.
+Linea 157: Fine configurazione interface.
+Linea 158: Riga vuota.
+Linea 159: Definisce funzione interna per fare domande in loop.
+Linea 160: Mostra prompt utente.
+Linea 161: Se utente scrive "esci"...
+Linea 162: ...stampa messaggio di saluto.
+Linea 163: Stampa watermark richiesto con credit autore.
+Linea 164: Chiude interfaccia readline.
+Linea 165: Esce dal callback.
+Linea 166: Fine if uscita.
+Linea 167: Riga vuota.
+Linea 168: Esegue analisi sul testo inserito.
+Linea 169: Stampa risultato formattato.
+Linea 170: Stampa separatore visivo.
+Linea 171: Stampa watermark in fondo.
+Linea 172: Richiama chiedi() per continuare il loop.
+Linea 173: Fine callback question.
+Linea 174: Fine funzione chiedi.
+Linea 175: Riga vuota.
+Linea 176: Avvia primo prompt.
+Linea 177: Fine funzione avviaCLI.
+Linea 178: Riga vuota.
+Linea 179: Avvia concretamente il programma chiamando avviaCLI().
